@@ -27,7 +27,7 @@
 // SUPABASE_URL and SUPABASE_SERVICE_ROLE_KEY are provided by Supabase
 // automatically. NEVER put any of these secrets in config.js or git.
 //
-// Deploy:  supabase functions deploy ga-report
+// Deploy:  supabase functions deploy ga-report (or push to main — Supabase GitHub integration)
 // Full steps: supabase/README-SETUP.md (Part 5)
 
 import { createClient } from "jsr:@supabase/supabase-js@2";
