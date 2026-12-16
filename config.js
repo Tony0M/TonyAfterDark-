@@ -25,7 +25,7 @@
  */
 window.TONY_CONFIG = {
   // Google Analytics 4 measurement ID, e.g. "G-XXXXXXXXXX". Leave "" until created.
-  GA4_MEASUREMENT_ID: "",
+  GA4_MEASUREMENT_ID: "G-BWGMJ286VQ",
 
   // Supabase project URL, e.g. "https://abcdefgh.supabase.co". Leave "" until created.
   SUPABASE_URL: "https://regquluhhaakaolecrkj.supabase.co",
