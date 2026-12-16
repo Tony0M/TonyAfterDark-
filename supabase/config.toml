@@ -1,0 +1,5 @@
+# TonyAfterDark Supabase config — enables GitHub integration deploys.
+project_id = "regquluhhaakaolecrkj"
+
+[functions.ga-report]
+verify_jwt = true
