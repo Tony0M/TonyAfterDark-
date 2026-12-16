@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  TonyAfterDark sitemap.
+  The site is a single-page experience: sections such as the shop,
+  characters, and custom-design studio live as anchors on the home
+  page (index.html#...), so only real separate pages are listed here.
+  Add a new <url> entry whenever a real new page is published.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://tony0m.github.io/TonyAfterDark-/</loc>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://tony0m.github.io/TonyAfterDark-/privacy.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+</urlset>

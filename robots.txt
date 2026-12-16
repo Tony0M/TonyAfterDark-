@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /admin.html
+
+Sitemap: https://tony0m.github.io/TonyAfterDark-/sitemap.xml

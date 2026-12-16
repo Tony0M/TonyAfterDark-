@@ -1,0 +1,212 @@
+/* TonyAfterDark Phase 1 storefront upgrade — shop, custom studio, drawer,
+   contact, consent, floating button. Palette/fonts match index.html :root. */
+
+/* ---------- nav (key links + menu button) ---------- */
+.ta-navlinks{flex-wrap:nowrap;gap:clamp(.7rem,1.6vw,1.4rem)}
+.ta-navlinks a.ta-key{display:inline-block}
+.ta-menu-btn{appearance:none;border:1px solid var(--line);background:rgba(0,0,0,.5);
+  color:var(--gold2);border-radius:999px;padding:.55rem 1.05rem;font-size:.7rem;
+  letter-spacing:.2em;text-transform:uppercase;display:inline-flex;align-items:center;gap:.5rem;white-space:nowrap}
+.ta-menu-btn:hover{border-color:var(--gold);background:rgba(217,168,78,.12)}
+.ta-menu-btn .ta-burger{display:inline-flex;flex-direction:column;gap:3px}
+.ta-menu-btn .ta-burger i{display:block;width:15px;height:2px;background:var(--gold2)}
+@media(max-width:1350px){.ta-navlinks a.ta-key.ta-hide-lg{display:none}}
+@media(max-width:1024px){.ta-navlinks a.ta-key.ta-hide-md{display:none}}
+@media(max-width:480px){.ta-navlinks a.fb{display:none}}
+@media(max-width:640px){
+  .ta-navlinks{gap:.5rem}
+  .ta-navlinks a.ta-key{display:none}
+  .ta-navlinks a.fb{padding:.5rem .75rem;font-size:.62rem}
+  .ta-menu-btn{padding:.5rem .8rem;font-size:.62rem}
+}
+
+/* ---------- drawer ---------- */
+.ta-drawer-overlay{position:fixed;inset:0;z-index:58;background:rgba(0,0,0,.68);
+  opacity:0;pointer-events:none;transition:opacity .3s}
+.ta-drawer-overlay.open{opacity:1;pointer-events:auto}
+.ta-drawer{position:fixed;top:0;right:0;z-index:59;height:100dvh;width:min(340px,88vw);
+  background:linear-gradient(180deg,#0d0514,#020103 70%);border-left:1px solid var(--line);
+  box-shadow:-30px 0 80px rgba(0,0,0,.85);transform:translateX(105%);transition:transform .35s cubic-bezier(.2,.7,.2,1);
+  display:flex;flex-direction:column;padding:1.1rem 1.4rem calc(1.4rem + env(safe-area-inset-bottom,0px));
+  overflow-y:auto;visibility:hidden}
+.ta-drawer.open{transform:none;visibility:visible}
+.ta-drawer-head{display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding-bottom:1rem;border-bottom:1px solid rgba(217,168,78,.18)}
+.ta-drawer-head b{font-family:var(--deco);letter-spacing:.18em;font-size:.8rem;color:var(--gold2)}
+.ta-drawer-close{appearance:none;border:1px solid var(--line);background:rgba(0,0,0,.5);color:var(--ink);
+  width:2.5rem;height:2.5rem;border-radius:50%;font-size:1rem;line-height:1}
+.ta-drawer nav{position:static;display:block;padding:0;background:none}
+.ta-drawer-links{list-style:none;margin:1rem 0;padding:0;display:flex;flex-direction:column}
+.ta-drawer-links a{display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  text-decoration:none;padding:.78rem .2rem;border-bottom:1px solid rgba(217,168,78,.1);
+  font-family:var(--serif);letter-spacing:.14em;text-transform:uppercase;font-size:.86rem;color:var(--ink)}
+.ta-drawer-links a span{font-family:var(--ital);font-style:italic;text-transform:none;letter-spacing:0;
+  color:var(--faint);font-size:.92rem;text-align:right}
+.ta-drawer-links a:hover,.ta-drawer-links a:focus-visible{color:var(--gold2)}
+.ta-drawer-foot{margin-top:auto;padding-top:1.2rem;color:var(--muted);font-size:.85rem;line-height:1.6}
+.ta-drawer-foot .btn{width:100%;justify-content:center}
+
+/* ---------- hero additions ---------- */
+.hero-digital{margin:1rem 0 0;max-width:52ch;color:var(--gold2);font-size:.92rem;letter-spacing:.06em;
+  line-height:1.65;text-shadow:0 2px 14px #000}
+.hero-digital b{color:#fff;font-weight:600}
+
+/* ---------- shared upgrade sections ---------- */
+.ta-section{position:relative;padding:clamp(4.5rem,9vw,7.5rem) 0;background:
+  radial-gradient(55% 40% at 50% 0%,rgba(110,10,28,.16),transparent 70%),var(--bg)}
+.ta-section .act-head h2{font-size:clamp(2.5rem,6vw,4.4rem)}
+.ta-digital-note{max-width:78ch;margin:1.4rem auto 0;text-align:center;color:var(--muted);
+  line-height:1.75;font-size:.98rem;border:1px solid rgba(217,168,78,.22);border-radius:14px;
+  padding:1rem 1.3rem;background:rgba(10,4,16,.65)}
+.ta-digital-note b{color:var(--gold2);font-weight:600}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+/* ---------- shop filters ---------- */
+.ta-filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.8rem;
+  margin:2.2rem 0 .6rem;align-items:end}
+.ta-field{display:flex;flex-direction:column;gap:.4rem;min-width:0}
+.ta-field label{font-size:.68rem;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+.ta-field input,.ta-field select,.ta-field textarea{width:100%;background:rgba(8,3,14,.85);
+  border:1px solid rgba(217,168,78,.3);border-radius:10px;color:var(--ink);
+  padding:.72rem .85rem;font:inherit;font-size:.95rem;font-weight:300}
+.ta-field select{appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--gold) 50%),
+  linear-gradient(135deg,var(--gold) 50%,transparent 50%);
+  background-position:calc(100% - 18px) 55%,calc(100% - 12px) 55%;background-size:6px 6px;background-repeat:no-repeat;
+  padding-right:2.2rem}
+.ta-field input::placeholder,.ta-field textarea::placeholder{color:var(--faint)}
+.ta-field input:focus,.ta-field select:focus,.ta-field textarea:focus{border-color:var(--gold);outline:none;
+  box-shadow:0 0 0 3px rgba(217,168,78,.18)}
+.ta-shop-meta{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center;justify-content:space-between;margin:.6rem 0 1.4rem}
+.ta-shop-count{color:var(--muted);font-size:.9rem;margin:0}
+.ta-clear-btn{appearance:none;background:none;border:1px solid rgba(217,168,78,.35);color:var(--gold2);
+  border-radius:999px;padding:.45rem 1rem;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase}
+.ta-clear-btn:hover{border-color:var(--gold)}
+
+/* ---------- product grid / cards ---------- */
+.ta-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr));gap:1.4rem}
+.ta-card{display:flex;flex-direction:column;border:1px solid rgba(217,168,78,.24);border-radius:18px;
+  overflow:hidden;background:linear-gradient(180deg,rgba(24,10,34,.92),rgba(5,2,9,.96));
+  box-shadow:0 24px 60px rgba(0,0,0,.65);transition:transform .3s,border-color .3s}
+.ta-card:hover{transform:translateY(-4px);border-color:rgba(217,168,78,.55)}
+.ta-card-art{position:relative;aspect-ratio:4/3;background:#0a0410;overflow:hidden}
+.ta-card-art img{width:100%;height:100%;object-fit:cover;object-position:center 28%}
+.ta-card-art::after{content:"";position:absolute;inset:auto 0 0;height:45%;
+  background:linear-gradient(0deg,rgba(2,1,3,.85),transparent);pointer-events:none}
+.ta-card-fallback{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:.6rem;text-align:center;padding:1.2rem;
+  background:radial-gradient(70% 90% at 50% 20%,rgba(255,42,60,.32),transparent 65%),
+    radial-gradient(60% 70% at 80% 90%,rgba(168,85,247,.3),transparent 65%),
+    linear-gradient(160deg,#1a0b26,#020103)}
+.ta-card-fallback .ta-initial{font-family:var(--display);font-size:4.2rem;line-height:1;color:var(--gold2);
+  text-shadow:0 0 34px rgba(255,42,60,.55)}
+.ta-card-fallback .ta-fallback-title{font-family:var(--serif);letter-spacing:.16em;text-transform:uppercase;
+  font-size:.78rem;color:var(--ink);max-width:26ch;line-height:1.6}
+.ta-price-badge{position:absolute;z-index:2;top:.8rem;right:.8rem;background:rgba(2,1,3,.82);
+  border:1px solid var(--line);color:var(--gold2);border-radius:999px;padding:.35rem .8rem;
+  font-weight:600;letter-spacing:.06em;font-size:.92rem}
+.ta-digital-badge{position:absolute;z-index:2;top:.8rem;left:.8rem;background:rgba(110,4,18,.85);
+  border:1px solid rgba(255,122,47,.5);color:#ffe9d9;border-radius:999px;padding:.35rem .8rem;
+  font-size:.64rem;letter-spacing:.22em;text-transform:uppercase}
+.ta-card-body{display:flex;flex-direction:column;gap:.65rem;padding:1.15rem 1.2rem 1.3rem;flex:1}
+.ta-card-body h3{font-family:var(--serif);font-size:1.12rem;line-height:1.35;letter-spacing:.02em}
+.ta-card-desc{margin:0;color:var(--muted);line-height:1.65;font-size:.93rem}
+.ta-chips{display:flex;flex-wrap:wrap;gap:.4rem}
+.ta-chip{border:1px solid rgba(217,168,78,.3);color:var(--gold2);border-radius:999px;
+  padding:.22rem .65rem;font-size:.66rem;letter-spacing:.16em;text-transform:uppercase}
+.ta-specs{margin:0;padding:0;list-style:none;color:var(--muted);font-size:.86rem;line-height:1.55;
+  display:flex;flex-direction:column;gap:.28rem}
+.ta-specs b{color:var(--ink);font-weight:500}
+.ta-custom-note{margin:0;font-family:var(--ital);font-style:italic;color:var(--gold2);font-size:.98rem;line-height:1.5}
+.ta-card-foot{margin-top:auto;padding-top:.6rem;display:flex;flex-direction:column;gap:.55rem}
+.ta-buy{justify-content:center;width:100%}
+.ta-buy-note{margin:0;text-align:center;color:var(--faint);font-size:.78rem;letter-spacing:.04em}
+.ta-empty{grid-column:1/-1;text-align:center;color:var(--muted);border:1px dashed rgba(217,168,78,.35);
+  border-radius:16px;padding:2.6rem 1.4rem;line-height:1.7}
+.ta-empty h3{font-family:var(--serif);color:var(--ink);margin-bottom:.5rem;letter-spacing:.08em}
+
+/* ---------- dark gear intro ---------- */
+.ta-dark-gear{border:1px solid rgba(217,168,78,.24);border-radius:18px;padding:clamp(1.4rem,3vw,2.2rem);
+  margin:0 0 3rem;background:radial-gradient(60% 120% at 15% 0%,rgba(110,10,28,.28),transparent 65%),rgba(10,4,16,.7)}
+.ta-dark-gear h3{font-size:clamp(1.9rem,4.4vw,3rem)}
+.ta-dark-gear p{color:var(--muted);line-height:1.75;max-width:72ch;margin:.8rem 0 0}
+.ta-dark-gear-links{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.3rem}
+.ta-dark-gear-links a{border:1px solid rgba(217,168,78,.35);border-radius:999px;padding:.55rem 1.1rem;
+  text-decoration:none;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:var(--gold2)}
+.ta-dark-gear-links a:hover{border-color:var(--gold);background:rgba(217,168,78,.1)}
+
+/* ---------- custom studio form ---------- */
+.ta-form{margin-top:2.4rem;border:1px solid rgba(217,168,78,.24);border-radius:20px;
+  padding:clamp(1.3rem,3.4vw,2.4rem);background:linear-gradient(180deg,rgba(20,8,30,.85),rgba(4,2,8,.95));
+  box-shadow:0 30px 80px rgba(0,0,0,.6)}
+.ta-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.1rem}
+.ta-field.ta-wide{grid-column:1/-1}
+@media(max-width:680px){.ta-form-grid{grid-template-columns:1fr}}
+.ta-field textarea{min-height:7.5rem;resize:vertical;line-height:1.6}
+.ta-field .ta-hint{color:var(--faint);font-size:.8rem;line-height:1.5}
+.ta-field .ta-error{display:none;color:#ff8f9a;font-size:.84rem;line-height:1.45}
+.ta-field.ta-invalid input,.ta-field.ta-invalid select,.ta-field.ta-invalid textarea{border-color:#ff2a3c}
+.ta-field.ta-invalid .ta-error{display:block}
+.ta-honeypot{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0;pointer-events:none}
+.ta-file-preview{display:none;margin-top:.7rem;border:1px solid rgba(217,168,78,.3);border-radius:12px;
+  overflow:hidden;max-width:280px}
+.ta-file-preview img{width:100%;height:auto;display:block}
+.ta-file-preview figcaption{padding:.5rem .8rem;color:var(--muted);font-size:.8rem;background:rgba(0,0,0,.5)}
+.ta-form-actions{display:flex;flex-wrap:wrap;gap:.9rem;align-items:center;margin-top:1.6rem}
+.ta-form-actions .ta-privacy-line{color:var(--faint);font-size:.84rem;line-height:1.6;max-width:52ch;margin:0}
+.ta-result{display:none;margin-top:1.6rem;border-radius:16px;padding:1.3rem 1.4rem;line-height:1.7}
+.ta-result.show{display:block}
+.ta-result.ta-result-success{border:1px solid rgba(217,168,78,.55);background:rgba(30,20,4,.55)}
+.ta-result.ta-result-manual{border:1px solid rgba(168,85,247,.45);background:rgba(18,6,30,.65)}
+.ta-result h3{font-family:var(--serif);letter-spacing:.06em;margin-bottom:.5rem;font-size:1.15rem}
+.ta-result p{margin:.4rem 0;color:var(--muted)}
+.ta-result .ta-ref{color:var(--gold2);font-weight:600;letter-spacing:.08em}
+.ta-brief{white-space:pre-wrap;word-break:break-word;background:rgba(0,0,0,.55);
+  border:1px solid rgba(217,168,78,.25);border-radius:12px;padding:1rem 1.1rem;color:var(--ink);
+  font-family:var(--sans);font-size:.92rem;line-height:1.65;max-height:340px;overflow:auto}
+.ta-result-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1rem}
+.ta-result-actions .btn{padding:.7rem 1.3rem;font-size:.72rem}
+
+/* ---------- contact + footer ---------- */
+.ta-contact-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(240px,100%),1fr));gap:1.1rem;margin-top:2.2rem}
+.ta-contact-card{border:1px solid rgba(217,168,78,.24);border-radius:16px;padding:1.3rem;
+  background:rgba(10,4,16,.7);display:flex;flex-direction:column;gap:.55rem}
+.ta-contact-card h3{font-family:var(--serif);letter-spacing:.12em;text-transform:uppercase;font-size:.92rem;color:var(--gold2)}
+.ta-contact-card p{margin:0;color:var(--muted);line-height:1.65;font-size:.93rem}
+.ta-socials{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:auto;padding-top:.6rem}
+.ta-socials a{border:1px solid rgba(217,168,78,.35);border-radius:999px;padding:.5rem 1rem;
+  text-decoration:none;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.ta-socials a:hover{border-color:var(--gold);color:var(--gold2);background:rgba(217,168,78,.1)}
+.ta-footer-extra{display:flex;flex-direction:column;gap:.7rem;max-width:560px}
+.ta-footer-links{display:flex;flex-wrap:wrap;gap:.4rem 1.2rem}
+.ta-footer-links a{color:var(--muted);text-decoration:none}
+.ta-footer-links a:hover{color:var(--gold2)}
+.ta-footer-small{font-size:.66rem;letter-spacing:.18em;color:var(--faint);line-height:1.8;text-transform:none}
+.ta-footer-small a{color:var(--faint)}
+
+/* ---------- floating contact + consent ---------- */
+.ta-float-contact{position:fixed;right:1rem;bottom:calc(1rem + env(safe-area-inset-bottom,0px));z-index:57;
+  display:inline-flex;align-items:center;gap:.55rem;text-decoration:none;border-radius:999px;
+  padding:.8rem 1.25rem;font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:600;
+  color:#fff;background:linear-gradient(100deg,var(--accent2),var(--accent));
+  box-shadow:0 14px 38px rgba(0,0,0,.75),0 0 26px rgba(255,42,60,.45);border:1px solid rgba(255,255,255,.18)}
+.ta-float-contact:hover{transform:translateY(-2px)}
+.ta-consent{position:fixed;left:50%;transform:translateX(-50%);z-index:60;
+  bottom:calc(1rem + env(safe-area-inset-bottom,0px));width:min(640px,calc(100% - 2rem));
+  background:rgba(10,4,16,.97);border:1px solid rgba(217,168,78,.45);border-radius:16px;
+  padding:1.1rem 1.25rem;box-shadow:0 30px 80px rgba(0,0,0,.85)}
+.ta-consent p{margin:0 0 .9rem;color:var(--muted);line-height:1.65;font-size:.92rem}
+.ta-consent p b{color:var(--ink);font-weight:600}
+.ta-consent-actions{display:flex;flex-wrap:wrap;gap:.7rem}
+.ta-consent-actions .btn{padding:.65rem 1.4rem;font-size:.72rem}
+.ta-consent a{color:var(--gold2)}
+
+/* ---------- motion / small screens ---------- */
+@media(max-width:480px){
+  .ta-filters{grid-template-columns:1fr 1fr}
+  .ta-filters .ta-field.ta-search-field{grid-column:1/-1}
+  .ta-float-contact{padding:.72rem 1rem;font-size:.68rem}
+}
+@media(prefers-reduced-motion:reduce){
+  .ta-drawer,.ta-drawer-overlay,.ta-card,.ta-float-contact{transition:none}
+  .ta-card:hover,.ta-float-contact:hover{transform:none}
+}

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TonyAfterDark — Admin</title>
+<link rel="stylesheet" href="admin.css">
+<script src="config.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div class="brand">
+      <div class="name">Tony Afterdark</div>
+      <div class="sub">Admin &middot; Darkness is a Lifestyle</div>
+    </div>
+    <div class="top-actions">
+      <span id="conn-pill" class="pill warn">Checking connection…</span>
+      <a class="btn" href="index.html" style="text-decoration:none">View website</a>
+      <button id="signout-btn" class="btn hidden" type="button">Sign out</button>
+    </div>
+  </header>
+
+  <!-- Filled by admin.js: setup / login / dashboard -->
+  <main id="app" aria-live="polite">
+    <div class="card"><p class="muted">Loading admin…</p></div>
+  </main>
+
+  <footer>TonyAfterDark &middot; Digital art only &middot; Prices in USD</footer>
+</div>
+
+<!-- Detail / edit modal, filled by admin.js -->
+<div id="modal-back" class="modal-back hidden" role="dialog" aria-modal="true">
+  <div id="modal" class="modal"></div>
+</div>
+
+<script src="admin.js"></script>
+</body>
+</html>
