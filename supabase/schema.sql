@@ -269,7 +269,7 @@ create policy "inquiry_refs_admin_delete"
 insert into public.site_settings (key, value) values
   ('announcement', '{"text": "", "enabled": false}'::jsonb),
   ('contact',      '{"email": "", "whatsapp": ""}'::jsonb),
-  ('socials',      '{"facebook": "https://www.facebook.com/share/1EPLkCbZsT/", "gumroad": "https://antoinehema.gumroad.com", "kofi": "https://ko-fi.com/tonyafterdark", "pinterest": "https://www.pinterest.com/TonyAfterDark0/", "instagram": "https://www.instagram.com/tonyafterdark0", "youtube": "https://youtube.com/@tonyafterdark0", "tiktok": "https://www.tiktok.com/@tonyafterdark0"}'::jsonb)
+  ('socials',      '{"facebook": "https://www.facebook.com/share/1EPLkCbZsT/", "gumroad": "https://antoinehema.gumroad.com", "kofi": "https://ko-fi.com/tonyafterdark", "pinterest": "https://www.pinterest.com/TonyAfterDark0/", "instagram": "https://www.instagram.com/tonyafterdark0", "youtube": "https://www.youtube.com/@TonyAfterDarkOfficial", "tiktok": "https://www.tiktok.com/@tonyafterdark0"}'::jsonb)
 on conflict (key) do nothing;
 
 -- ---------------------------------------------------------------------
