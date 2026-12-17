@@ -23,7 +23,8 @@
   }
   function money(n) {
     var v = Number(n);
-    return isFinite(v) ? "$" + v.toFixed(2) : "";
+    if (!isFinite(v)) return "";
+    return v === 0 ? "FREE" : "$" + v.toFixed(2);
   }
 
   /* ---------------- UTM capture ---------------- */
@@ -326,7 +327,7 @@
     return '<article class="ta-card" data-product-slug="' + esc(p.slug) + '">' +
       '<div class="ta-card-art">' + artHtml +
       '<span class="ta-digital-badge">Digital file</span>' +
-      '<span class="ta-price-badge">' + esc(money(p.price_usd)) + " USD</span></div>" +
+      '<span class="ta-price-badge">' + esc(money(p.price_usd)) + (Number(p.price_usd) === 0 ? "" : " USD") + "</span></div>" +
       '<div class="ta-card-body"><h3>' + esc(p.title) + "</h3>" +
       '<div class="ta-chips">' + chips + "</div>" +
       '<p class="ta-card-desc">' + esc(p.description) + "</p>" +
@@ -403,7 +404,15 @@
 
     fetchSupabaseProducts().then(function (remote) {
       if (remote && remote.length) {
-        products = remote;
+        // Remote (admin-managed) rows win; local products.js items that are
+        // not in the remote list yet are appended so new releases still show.
+        var seen = {};
+        remote.forEach(function (p) { seen[p.buy_url] = true; seen[p.slug] = true; });
+        var localOnly = products.filter(function (p) {
+          var n = normalizeProduct(p);
+          return n && !seen[n.buy_url] && !seen[n.slug];
+        }).map(normalizeProduct);
+        products = remote.concat(localOnly);
         refreshFilterOptions();
         render();
       }

@@ -190,4 +190,101 @@ window.TONY_PRODUCTS = [
     buy_url: "https://antoinehema.gumroad.com/l/uaglet",
     image_keywords: ["dark royalty premium", "crowned skull king on a throne", "dark royalty"]
   }
+,
+  {
+    id: 11, slug: "the-cipher-chamber-puzzle-book",
+    title: "The Cipher Chamber — Dark Puzzle Book",
+    description: "A 40-page dark puzzle book from the TonyAfterDark world — cipher quotes, quote puzzles, word searches, mazes, spot-the-difference, Skull Sudoku and a character quiz, with an answer key.",
+    category: "Puzzle Books", type: "Printable PDF", style: "Cipher Chamber", character: "The Court",
+    colors: ["Black", "Gold", "Red"], price_usd: 9.99,
+    format: "Printable PDF (40 pages, US Letter)", resolution: "40 pages · US Letter · answer key included",
+    license: "Personal use", customizable: false,
+    buy_url: "https://antoinehema.gumroad.com/l/exfbwd",
+    image_keywords: ["crowned skull", "dark queen", "skull"]
+  },
+  {
+    id: 12, slug: "the-court-of-shadows-puzzles",
+    title: "The Court of Shadows — 3 Dark Art Puzzles",
+    description: "Three dark art posters from the Court of Shadows, with printable 96-piece cut-line puzzle versions and an 8-page A3 PDF. Print, cut, and rebuild the darkness piece by piece.",
+    category: "Puzzles", type: "Printable PDF", style: "Court of Shadows", character: "The Court",
+    colors: ["Black", "Purple", "Gold"], price_usd: 8.99,
+    format: "3 posters 3000×2000 + printable 96-piece cut-line versions + 8-page A3 PDF",
+    resolution: "3000×2000 posters · A3 PDF",
+    license: "Personal use", customizable: false,
+    buy_url: "https://antoinehema.gumroad.com/l/ilkba",
+    image_keywords: ["court", "crowned skull king", "dark royalty"]
+  },
+  {
+    id: 13, slug: "sticker-pack-003-emerald-abyss",
+    title: "3D Sticker Pack No. 003 — Emerald Abyss",
+    description: "The third TonyAfterDark 3D sticker pack — Emerald Abyss. Glossy dark stickers from the depths, ready to print and carry the darkness with you.",
+    category: "Stickers", type: "PNG Pack", style: "Emerald Abyss", character: "The Court",
+    colors: ["Black", "Green", "Gold"], price_usd: 6.99,
+    format: "Digital sticker pack (see product page for full specs)",
+    resolution: "See product page for full specs",
+    license: "Personal use", customizable: true,
+    custom_note: "Want a sticker of your own idea? Ask for a custom design in the Custom Design Studio.",
+    buy_url: "https://antoinehema.gumroad.com/l/hlxued",
+    image_keywords: ["sticker", "dark royalty sticker"]
+  },
+  {
+    id: 14, slug: "the-dark-sampler-free",
+    title: "The Dark Sampler — Free Pack",
+    description: "A free taste of TonyAfterDark: 3 exclusive wallpapers, 5 coloring pages, 1 tarot card, 6 stickers, 1 cipher page and 1 poster. Start here — the darkness is on us.",
+    category: "Free Packs", type: "Digital Download", style: "Luxury Dark Art", character: "The Court",
+    colors: ["Black", "Purple", "Red", "Gold"], price_usd: 0,
+    format: "Wallpapers + coloring pages + tarot card + stickers + cipher page + poster (digital download)",
+    resolution: "Wallpapers 1440×2560",
+    license: "Personal use", customizable: false,
+    buy_url: "https://antoinehema.gumroad.com/l/cyivsm",
+    image_keywords: ["official cover", "crowned skull king"]
+  },
+  {
+    id: 15, slug: "tonyafterdark-starter-pack",
+    title: "TonyAfterDark Starter Pack",
+    description: "A low-price starter pack of TonyAfterDark digital dark art — the easiest first step into the darkness for new fans and creators. See the product page for exactly what is inside.",
+    category: "Starter Packs", type: "Digital Download", style: "Luxury Dark Art", character: "The Court",
+    colors: ["Black", "Gold", "Red"], price_usd: 4.99,
+    format: "Digital download (see product page for full specs)",
+    resolution: "See product page for full specs",
+    license: "Personal use", customizable: false,
+    buy_url: "https://antoinehema.gumroad.com/l/grfnzc",
+    image_keywords: ["crowned skull", "dark queen"]
+  },
+  {
+    id: 16, slug: "tonyafterdark-dark-sfx-pack",
+    title: "TonyAfterDark Dark SFX Pack",
+    description: "Dark sound effects from the TonyAfterDark world for creators — atmosphere for reels, videos and dark edits. See the product page for the full track list and license.",
+    category: "Creator Assets", type: "Audio Pack", style: "Dark SFX", character: "The Court",
+    colors: ["Black"], price_usd: 9.99,
+    format: "Digital audio download (see product page for full specs)",
+    resolution: "See product page for full specs",
+    license: "See product page for license terms", customizable: false,
+    buy_url: "https://antoinehema.gumroad.com/l/nfzaiw",
+    image_keywords: ["raven", "moon", "castle"]
+  },
+  {
+    id: 17, slug: "complete-dark-collection-personal",
+    title: "The Complete Dark Collection — Personal License",
+    description: "The complete TonyAfterDark collection in one download — coloring book, wallpapers, stickers, tarot, tattoo designs, puzzles and more — for your own walls, screens and rituals.",
+    category: "Bundles", type: "Digital Download", style: "Luxury Dark Art", character: "The Court",
+    colors: ["Black", "Purple", "Red", "Gold"], price_usd: 39,
+    format: "Complete collection bundle (digital download)",
+    resolution: "See product page for full contents",
+    license: "Personal use", customizable: false,
+    buy_url: "https://antoinehema.gumroad.com/l/knnkj",
+    image_keywords: ["official cover", "crowned skull king holding"]
+  },
+  {
+    id: 18, slug: "complete-dark-collection-commercial",
+    title: "The Complete Dark Collection — Commercial License",
+    description: "The complete TonyAfterDark collection with a commercial license for creators and businesses. See the product page for the exact license terms before you sell with the darkness.",
+    category: "Bundles", type: "Digital Download", style: "Luxury Dark Art", character: "The Court",
+    colors: ["Black", "Purple", "Red", "Gold"], price_usd: 79,
+    format: "Complete collection bundle (digital download)",
+    resolution: "See product page for full contents",
+    license: "Commercial use — see product page for terms", customizable: false,
+    buy_url: "https://antoinehema.gumroad.com/l/uwnye",
+    image_keywords: ["dark decor collection collage", "crowned skull king on a throne"]
+  }
 ];
