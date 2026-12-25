@@ -674,7 +674,7 @@
     grid.appendChild(field("Sort order", sortOrder));
     box.appendChild(grid);
     box.appendChild(field("Image URL", imageUrl));
-    box.appendChild(field("Buy URL (Gumroad / Ko-fi)", buyUrl));
+    box.appendChild(field("Buy URL (Gumroad)", buyUrl));
     var desc = textarea(p.description || "");
     box.appendChild(field("Description", desc));
 

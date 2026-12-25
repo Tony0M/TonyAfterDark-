@@ -27,4 +27,4 @@ Supabase project, GA4 property, contact email and WhatsApp number. See
 honestly in unconfigured mode: shop links go to Gumroad, and custom design
 requests produce a copyable brief to send via Facebook — nothing is faked.
 
-@tonyafterdark
+@tonyafterdark0
