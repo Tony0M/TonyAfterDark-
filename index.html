@@ -3693,30 +3693,14 @@ applyRealm('crimson');
 scheduleNext();
 })();
 </script>
+<script src="coloring-portraits.js"></script>
 <script>
 (function(){
 "use strict";
 /* ---------- the midnight gallery coloring studio ---------- */
 var W=880,H=1320;
 var ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX','X','XI','XII','XIII','XIV','XV','XVI'];
-var PORTRAITS=[
- {n:1,title:'Seraphina, Queen of Darkness',free:true},
- {n:2,title:'The Crowned Skull King',free:true},
- {n:3,title:'The Last Reaper',free:false},
- {n:4,title:'Master Takeda',free:false},
- {n:5,title:'Vespera, the Raven Duchess',free:true},
- {n:6,title:'Prince Darian, the Dragon Heir',free:false},
- {n:7,title:'Sister Mortis, the Bone Saintess',free:false},
- {n:8,title:'The Eclipse King',free:true},
- {n:9,title:'The Midnight Pianist',free:false},
- {n:10,title:'The Fallen King',free:false},
- {n:11,title:'The Queen of the Forgotten',free:false},
- {n:12,title:'The Last Human',free:false},
- {n:13,title:'The Last Shinobi',free:false},
- {n:14,title:'Dark Queen of Roses',free:true},
- {n:15,title:'Fallen Angel of the Castle',free:false},
- {n:16,title:'Wolf King Under the Moon',free:true}
-];
+var /* PORTRAITS loaded from coloring-portraits.js */
 var PALETTE=[
  ['Crimson Neon','#ff2a3c'],['Neon Pink','#ff2e9a'],['Royal Purple','#a855f7'],
  ['Cyber Blue','#2f7bff'],['Neon Teal','#2dd4bf'],['Toxic Green','#84ff2a'],
@@ -3822,8 +3806,14 @@ function loadPortrait(idx,scroll){
       $('mg-studio').scrollIntoView({behavior:'smooth',block:'start'});
     }
   };
-  img.onerror=function(){setStatus('This portrait could not be opened. Please try another free portrait.');};
-  img.src='assets/gallery-page-'+pad(p.n)+'.png';
+  var triedThumb=false;
+  img.onerror=function(){
+    /* If the full page ever fails to load, fall back to the same
+       portrait's gallery-wall artwork instead of showing an error. */
+    if(!triedThumb&&p.thumb){triedThumb=true;img.src=p.thumb;return;}
+    setStatus('This portrait could not be opened. Please try another free portrait.');
+  };
+  img.src=p.page;
 }
 /* gallery wall */
 PORTRAITS.forEach(function(p,idx){
@@ -3834,7 +3824,7 @@ PORTRAITS.forEach(function(p,idx){
     ? 'Color '+p.title+' free in the studio'
     : p.title+' — in the full Midnight Gallery book');
   card.innerHTML=
-    '<span class="frame-img"><img loading="lazy" width="420" height="630" src="assets/gallery-thumb-'+pad(p.n)+'.webp" alt="'+
+    '<span class="frame-img"><img loading="lazy" width="420" height="630" src="'+p.thumb+'" alt="'+
     (p.free?'Black line-art portrait of '+p.title+' from The Midnight Gallery coloring book'
            :'Blurred preview of the locked portrait '+p.title+' from The Midnight Gallery coloring book')+'">'+
     (p.free?'':'<span class="lock-mark" aria-hidden="true">♛</span>')+'</span>'+
