@@ -3210,8 +3210,8 @@ function select(i,user){
   screenDesc.textContent=ch.desc;
   screenVideo.setAttribute('aria-label',ch.alt);
   var swapVideo=function(){
-    screenVideo.poster=ch.poster;
-    if(screenVideo.getAttribute('src')!==ch.video){screenVideo.src=ch.video;}
+    screenVideo.src=ch.poster;screenVideo.alt=ch.alt;
+    
     screenVideo.classList.remove('fading');
     
   };
@@ -3246,7 +3246,7 @@ var screenIO=new IntersectionObserver(function(es){
   es.forEach(function(en){
     screenVisible=en.isIntersecting;
     if(screenVisible&&!screenPaused&&!reduced&&!saveData){
-      var p=screenVideo.play();if(p&&p.catch)p.catch(function(){});
+      if(screenVideo.play){var p=screenVideo.play();if(p&&p.catch)p.catch(function(){});}
       restartProgress();scheduleNext();
     }else if(!screenVisible){
       
